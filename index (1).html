@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanabata Sensei — Japonca–Türkçe Çeviri & Danışmanlık</title>
+<meta name="description" content="Profesyonel Japonca–Türkçe çeviri, iş kültürü danışmanlığı ve Japon tasarımlı özel baskı ürünler.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1410;
+  --washi:#f7f3ec;
+  --gold:#b8860b;
+  --gold-light:#d4a843;
+  --crimson:#8b1a2e;
+  --slate:#3d3a35;
+  --mist:#e8e2d8;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cormorant Garamond','Noto Serif JP',serif;
+  background:var(--washi);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(180,160,120,0.07) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(180,160,120,0.05) 40px);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 2.5rem;
+  background:rgba(247,243,236,0.93);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(184,134,11,0.15);
+}
+.nav-logo{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:300;letter-spacing:4px;color:var(--ink);cursor:pointer}
+.nav-logo span{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;color:var(--gold);display:block;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Cormorant Garamond',serif;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--slate);text-decoration:none;
+  transition:color 0.3s;cursor:pointer;
+}
+.nav-links a:hover{color:var(--crimson)}
+
+.main-wrap{padding-top:72px}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:3rem 2rem;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(184,134,11,0.05) 0%,transparent 70%);
+  z-index:0;
+}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.star{
+  position:absolute;background:var(--gold);border-radius:50%;opacity:0;
+  animation:twinkle var(--dur) ease-in-out infinite var(--delay);
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;transform:scale(0.5)}
+  50%{opacity:0.7;transform:scale(1.2)}
+}
+.vert-jp{
+  position:absolute;writing-mode:vertical-rl;
+  font-family:'Noto Serif JP',serif;font-size:11px;
+  letter-spacing:4px;color:rgba(184,134,11,0.25);
+  user-select:none;pointer-events:none;
+}
+.vert-jp.left{left:2rem;top:15%}
+.vert-jp.right{right:2rem;top:20%}
+
+.logo-area{position:relative;z-index:1;text-align:center;margin-bottom:2rem}
+.logo-jp{
+  font-family:'Noto Serif JP',serif;font-size:72px;font-weight:300;
+  color:var(--ink);letter-spacing:12px;line-height:1;display:block;
+  animation:fadeDown 1.2s ease both;
+}
+.logo-en{
+  font-family:'Cormorant Garamond',serif;font-size:13px;
+  letter-spacing:8px;color:var(--gold);text-transform:uppercase;
+  display:block;margin-top:0.5rem;animation:fadeDown 1.2s ease 0.2s both;
+}
+.mon{position:relative;z-index:1;width:60px;height:60px;margin:1.5rem auto;animation:fadeIn 1.5s ease 0.4s both}
+.mon svg{width:100%;height:100%}
+
+.hero-headline{position:relative;z-index:1;text-align:center;max-width:560px;animation:fadeUp 1.2s ease 0.5s both}
+.hero-headline h1{font-size:38px;font-weight:300;line-height:1.3;color:var(--ink);margin-bottom:1rem}
+.hero-headline h1 em{font-style:italic;color:var(--crimson)}
+.hero-headline p{font-size:16px;font-weight:300;color:var(--slate);line-height:1.8;letter-spacing:0.5px;margin-bottom:2rem}
+.hero-cta{display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:fadeIn 2s ease 1s both;
+}
+.scroll-hint span{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{transform:scaleY(0.5);opacity:0.5}50%{transform:scaleY(1);opacity:1}}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  background:var(--ink);color:var(--washi);border:none;
+  padding:0.85rem 2.5rem;font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:2px;cursor:pointer;
+  transition:background 0.3s,transform 0.2s;
+}
+.btn-primary:hover{background:var(--crimson);transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;color:var(--ink);border:1px solid var(--ink);
+  padding:0.85rem 2.5rem;font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:2px;cursor:pointer;transition:all 0.3s;
+}
+.btn-ghost:hover{background:var(--ink);color:var(--washi);transform:translateY(-2px)}
+.btn-gold{
+  background:var(--gold);color:var(--washi);border:none;
+  padding:0.85rem 2.5rem;font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:2px;cursor:pointer;transition:all 0.3s;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+/* ── LAYOUT ── */
+.sec{position:relative;z-index:1;padding:5rem 2rem;max-width:900px;margin:0 auto}
+.section-label{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;display:block}
+.section-title{font-size:36px;font-weight:300;line-height:1.3;margin-bottom:1rem}
+.section-title em{font-style:italic;color:var(--crimson)}
+.divider-thin{width:60px;height:1px;background:var(--gold);margin:1.5rem 0}
+.sep{display:flex;align-items:center;gap:1rem;max-width:900px;margin:0 auto;padding:0 2rem;opacity:0.25}
+.sep-line{flex:1;height:1px;background:var(--gold)}
+.sep-kanji{font-family:'Noto Serif JP',serif;font-size:14px;color:var(--gold);letter-spacing:4px}
+
+/* ── QUOTE ── */
+.quote-block{border-left:2px solid var(--gold);padding:1.5rem 2rem;background:rgba(184,134,11,0.04)}
+.quote-jp{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:300;letter-spacing:4px;color:var(--ink);margin-bottom:0.5rem}
+.quote-tr{font-size:14px;font-style:italic;color:var(--slate);letter-spacing:1px}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:3rem;background:var(--mist)}
+.service-card{background:var(--washi);padding:2.5rem 2rem;transition:background 0.3s}
+.service-card:hover{background:#faf6ef}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(184,134,11,0.18);line-height:1;margin-bottom:0.75rem}
+.service-jp{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:300;color:var(--ink);margin-bottom:0.25rem;letter-spacing:2px}
+.service-title{font-size:11px;font-weight:600;color:var(--crimson);letter-spacing:1px;margin-bottom:0.75rem;text-transform:uppercase}
+.service-desc{font-size:15px;font-weight:300;color:var(--slate);line-height:1.8}
+
+/* ── PRODUCTS ── */
+.products-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid var(--mist)}
+.ptab{
+  background:transparent;border:none;padding:1rem 2rem;
+  font-family:'Cormorant Garamond',serif;font-size:15px;
+  letter-spacing:2px;color:var(--slate);cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all 0.3s;text-transform:uppercase;
+}
+.ptab.active{color:var(--ink);border-bottom-color:var(--gold)}
+.ptab:hover{color:var(--ink)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;background:var(--mist)}
+.product-card{background:var(--washi);overflow:hidden;transition:background 0.3s}
+.product-card:hover{background:#faf6ef}
+.product-visual{height:200px;display:flex;align-items:center;justify-content:center;background:var(--mist)}
+.product-visual svg{width:100%;height:100%}
+.product-info{padding:1.5rem}
+.product-name{font-size:17px;font-weight:400;margin-bottom:0.25rem}
+.product-name-jp{font-family:'Noto Serif JP',serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:0.5rem}
+.product-desc{font-size:13px;font-weight:300;color:var(--slate);line-height:1.7;margin-bottom:1rem}
+.product-price{font-size:22px;font-weight:300;color:var(--crimson)}
+.product-price span{font-size:12px;color:var(--slate);letter-spacing:1px;margin-left:4px;text-transform:uppercase}
+.product-panel{display:none}
+.product-panel.active{display:block}
+.product-note{margin-top:2.5rem;padding:1.5rem 2rem;background:rgba(184,134,11,0.06);border-left:2px solid var(--gold)}
+.product-note p{font-size:14px;font-weight:300;color:var(--slate);line-height:1.8}
+.product-note span{color:var(--gold);letter-spacing:1px;font-size:13px}
+
+/* ── WHY ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2.5rem;margin-top:3rem}
+.why-item{text-align:center}
+.why-icon{font-family:'Noto Serif JP',serif;font-size:32px;color:var(--gold);margin-bottom:1rem;display:block}
+.why-title{font-size:16px;font-weight:600;margin-bottom:0.5rem}
+.why-desc{font-size:14px;font-weight:300;color:var(--slate);line-height:1.7}
+
+/* ── TESTIMONIALS ── */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--mist);margin-top:3rem}
+.test-card{background:var(--washi);padding:2.5rem 2rem}
+.stars-row{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:0.75rem}
+.test-quote{font-size:15px;font-weight:300;color:var(--slate);line-height:1.9;margin-bottom:1.5rem;font-style:italic}
+.test-quote::before{content:'\201C';font-size:40px;color:var(--gold);line-height:0.5;display:block;margin-bottom:0.75rem;font-style:normal}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--mist);border:1px solid var(--gold-light);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif JP',serif;font-size:16px;color:var(--gold);flex-shrink:0;
+}
+.test-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.test-role{font-size:12px;color:var(--slate);letter-spacing:1px}
+
+/* ── ABOUT ── */
+.about-inner{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
+.about-sidebar{text-align:center}
+.avatar-frame{
+  width:140px;height:140px;border-radius:50%;
+  background:var(--mist);border:2px solid var(--gold-light);
+  margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif JP',serif;font-size:48px;color:var(--gold);
+}
+.about-name{font-size:18px;font-weight:400;margin-bottom:0.25rem}
+.about-sub{font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.about-text{font-size:16px;font-weight:300;color:var(--slate);line-height:2}
+.about-text p+p{margin-top:1rem}
+
+/* ── CONTACT ── */
+.contact-wrap{background:var(--ink);padding:5rem 2rem}
+.contact-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info .section-label{color:rgba(184,134,11,0.8)}
+.contact-info .section-title{color:var(--washi)}
+.contact-info .section-title em{color:var(--gold-light)}
+.contact-info .divider-thin{background:var(--gold)}
+.contact-desc{font-size:15px;font-weight:300;color:rgba(247,243,236,0.65);line-height:1.9;margin-bottom:2.5rem}
+.contact-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:1.25rem}
+.contact-detail-icon{font-family:'Noto Serif JP',serif;font-size:18px;color:var(--gold);width:28px;flex-shrink:0;margin-top:2px}
+.contact-detail-text{font-size:14px;font-weight:300;color:rgba(247,243,236,0.7);line-height:1.6}
+.contact-detail-text strong{color:var(--washi);font-weight:400;display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+
+/* FORM */
+.form-group{margin-bottom:1.25rem}
+.form-label{font-size:11px;letter-spacing:2px;color:rgba(247,243,236,0.45);text-transform:uppercase;display:block;margin-bottom:0.5rem}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(184,134,11,0.25);
+  color:var(--washi);font-family:'Cormorant Garamond',serif;
+  font-size:15px;padding:0.75rem 1rem;outline:none;
+  transition:border-color 0.3s;
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(247,243,236,0.3)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-select{appearance:none;cursor:pointer}
+.form-select option{background:#1a1410;color:var(--washi)}
+.form-textarea{height:110px;resize:none}
+.btn-send{
+  background:var(--gold);color:var(--washi);border:none;
+  padding:0.85rem 2rem;font-family:'Cormorant Garamond',serif;
+  font-size:15px;letter-spacing:2px;cursor:pointer;width:100%;
+  margin-top:0.5rem;transition:background 0.3s;
+}
+.btn-send:hover{background:var(--gold-light)}
+.form-success{
+  display:none;text-align:center;padding:3rem 2rem;
+  color:var(--gold-light);
+}
+.form-success .jp{font-family:'Noto Serif JP',serif;font-size:36px;display:block;margin-bottom:1rem;color:var(--gold-light)}
+.form-success p{font-size:16px;font-weight:300;color:rgba(247,243,236,0.7);line-height:1.8}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid rgba(184,134,11,0.12);padding:2.5rem 2rem;text-align:center}
+.footer-jp{font-family:'Noto Serif JP',serif;font-size:18px;letter-spacing:6px;color:rgba(184,134,11,0.3);margin-bottom:0.75rem}
+.footer-nav{display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.footer-nav a{font-size:11px;letter-spacing:2px;color:rgba(247,243,236,0.3);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:color 0.3s}
+.footer-nav a:hover{color:var(--gold)}
+.footer-copy{font-size:11px;letter-spacing:2px;color:rgba(247,243,236,0.18);text-transform:uppercase}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .about-inner{grid-template-columns:1fr;gap:2rem}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .logo-jp{font-size:48px}
+  .hero-headline h1{font-size:26px}
+  .nav-links{display:none}
+  .section-title{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    七夕先生
+    <span>Tanabata Sensei</span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('hizmetler').scrollIntoView({behavior:'smooth'})">Hizmetler</a></li>
+    <li><a onclick="document.getElementById('urunler').scrollIntoView({behavior:'smooth'})">Ürünler</a></li>
+    <li><a onclick="document.getElementById('referanslar').scrollIntoView({behavior:'smooth'})">Referanslar</a></li>
+    <li><a onclick="document.getElementById('hakkimda').scrollIntoView({behavior:'smooth'})">Hakkımda</a></li>
+    <li><a onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">İletişim</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+  <span class="vert-jp left">日本語・トルコ語</span>
+  <span class="vert-jp right">翻訳・コンサルタント</span>
+
+  <div class="logo-area">
+    <span class="logo-jp">七夕</span>
+    <span class="logo-en">Tanabata Sensei</span>
+  </div>
+
+  <div class="mon">
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="30" cy="30" r="28" stroke="#b8860b" stroke-width="0.8"/>
+      <circle cx="30" cy="30" r="22" stroke="#b8860b" stroke-width="0.4"/>
+      <line x1="30" y1="2" x2="30" y2="58" stroke="#b8860b" stroke-width="0.4"/>
+      <line x1="2" y1="30" x2="58" y2="30" stroke="#b8860b" stroke-width="0.4"/>
+      <circle cx="30" cy="30" r="4" fill="none" stroke="#b8860b" stroke-width="0.8"/>
+      <circle cx="30" cy="8" r="1.5" fill="#b8860b"/>
+      <circle cx="30" cy="52" r="1.5" fill="#b8860b"/>
+      <circle cx="8" cy="30" r="1.5" fill="#b8860b"/>
+      <circle cx="52" cy="30" r="1.5" fill="#b8860b"/>
+    </svg>
+  </div>
+
+  <div class="hero-headline">
+    <h1>Japonya ile <em>köprü kuran</em><br>dil ve kültür uzmanlığı</h1>
+    <p>Japonca–Türkçe profesyonel çeviri · İş kültürü danışmanlığı<br>Japon tasarımıyla özel baskı ürünler</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">İletişime Geç</button>
+      <button class="btn-ghost" onclick="document.getElementById('hizmetler').scrollIntoView({behavior:'smooth'})">Hizmetleri Keşfet</button>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Keşfet</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div style="max-width:900px;margin:0 auto;padding:0 2rem">
+  <div class="quote-block">
+    <p class="quote-jp">言葉は橋である。</p>
+    <p class="quote-tr">Kotoba wa hashi de aru — Sözcükler bir köprüdür.</p>
+  </div>
+</div>
+
+<div class="sep"><div class="sep-line"></div><span class="sep-kanji">翻訳</span><div class="sep-line"></div></div>
+
+<!-- HİZMETLER -->
+<section class="sec" id="hizmetler">
+  <span class="section-label">Hizmetler · サービス</span>
+  <h2 class="section-title">Sunduğum <em>uzmanlıklar</em></h2>
+  <div class="divider-thin"></div>
+  <p style="font-size:16px;font-weight:300;color:var(--slate);line-height:1.9;max-width:540px">
+    İki kültür arasındaki uçurumu dil bilgisi ve kültürel zekâyla kapatıyorum.
+  </p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-jp">文書翻訳</div>
+      <div class="service-title">Belge Çevirisi</div>
+      <p class="service-desc">Hukuki belgeler, teknik dökümanlar, pazarlama metinleri, web siteleri ve kurumsal yazışmalar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-jp">通訳サービス</div>
+      <div class="service-title">Tercümanlık</div>
+      <p class="service-desc">İş toplantıları, müzakereler ve konferanslar için eş zamanlı ve ardıl tercümanlık.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-jp">ビジネス文化研修</div>
+      <div class="service-title">İş Kültürü Danışmanlığı</div>
+      <p class="service-desc">Japon iş etiği, hiyerarşi, nemawashi ve ringi süreçleri. Başarılı iş birliği için kültürel pusula.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-jp">ローカリゼーション</div>
+      <div class="service-title">Yerelleştirme</div>
+      <p class="service-desc">Ürün, yazılım ve marka içeriklerinin kültürel uyuma tam çevirisi. Sadece dil değil, ruh da aktarılır.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><span class="sep-kanji">品物</span><div class="sep-line"></div></div>
+
+<!-- ÜRÜNLER -->
+<section class="sec" id="urunler">
+  <span class="section-label">Özel Baskı Ürünler · オリジナル商品</span>
+  <h2 class="section-title">Japon estetiğiyle <em>tasarlanmış</em></h2>
+  <div class="divider-thin"></div>
+  <p style="font-size:16px;font-weight:300;color:var(--slate);line-height:1.9;max-width:540px;margin-bottom:2.5rem">
+    Her ürün, Japon kültürünü ve kaligrafi sanatını taşıyan özgün tasarımlarla hayata geçirilmiştir.
+  </p>
+
+  <div class="products-tabs">
+    <button class="ptab active" onclick="switchTab('bardak',this)">Bardaklar · 湯呑み</button>
+    <button class="ptab" onclick="switchTab('tisort',this)">Tişörtler · Tシャツ</button>
+  </div>
+
+  <!-- BARDAKLAR -->
+  <div id="panel-bardak" class="product-panel active">
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <ellipse cx="100" cy="155" rx="34" ry="8" fill="#c8c0b0"/>
+            <path d="M66 70 Q64 130 66 148 Q100 158 134 148 Q136 130 134 70 Z" fill="#f7f3ec" stroke="#b8860b" stroke-width="1.2"/>
+            <path d="M134 85 Q148 85 148 100 Q148 115 134 115" fill="none" stroke="#b8860b" stroke-width="1.2"/>
+            <text x="100" y="118" text-anchor="middle" font-family="serif" font-size="28" fill="#b8860b">七夕</text>
+            <text x="100" y="95" text-anchor="middle" font-family="serif" font-size="9" fill="#8b1a2e" letter-spacing="2">TANABATA</text>
+            <line x1="78" y1="100" x2="122" y2="100" stroke="#b8860b" stroke-width="0.5" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">七夕 — Tanabata</div>
+          <div class="product-name">Klasik Kaligrafi Bardak</div>
+          <p class="product-desc">El yazısı Japonca kaligrafi ile seramik. Siyah veya krem zemin seçeneği.</p>
+          <div class="product-price">₺380 <span>/ adet</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <ellipse cx="100" cy="155" rx="34" ry="8" fill="#c8c0b0"/>
+            <path d="M66 70 Q64 130 66 148 Q100 158 134 148 Q136 130 134 70 Z" fill="#1a1410" stroke="#b8860b" stroke-width="1.2"/>
+            <path d="M134 85 Q148 85 148 100 Q148 115 134 115" fill="none" stroke="#b8860b" stroke-width="1.2"/>
+            <circle cx="100" cy="108" r="22" fill="none" stroke="#b8860b" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="108" r="16" fill="none" stroke="#b8860b" stroke-width="0.5" opacity="0.3"/>
+            <text x="100" y="114" text-anchor="middle" font-family="serif" font-size="18" fill="#d4a843">先生</text>
+            <text x="100" y="88" text-anchor="middle" font-family="serif" font-size="7" fill="#d4a843" letter-spacing="3">SENSEI</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">先生 — Sensei</div>
+          <div class="product-name">Siyah Japon Mon Bardak</div>
+          <p class="product-desc">Geleneksel Japon mon (arma) motifi ile mat siyah seramik. Altın detay.</p>
+          <div class="product-price">₺420 <span>/ adet</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <ellipse cx="100" cy="155" rx="34" ry="8" fill="#c8c0b0"/>
+            <path d="M66 70 Q64 130 66 148 Q100 158 134 148 Q136 130 134 70 Z" fill="#f7f3ec" stroke="#8b1a2e" stroke-width="1.2"/>
+            <path d="M134 85 Q148 85 148 100 Q148 115 134 115" fill="none" stroke="#8b1a2e" stroke-width="1.2"/>
+            <text x="100" y="130" text-anchor="middle" font-family="serif" font-size="22" fill="#8b1a2e" opacity="0.85">桜</text>
+            <text x="100" y="145" text-anchor="middle" font-family="serif" font-size="7" fill="#8b1a2e" letter-spacing="2" opacity="0.6">SAKURA</text>
+            <circle cx="100" cy="90" r="1.5" fill="#8b1a2e" opacity="0.6"/>
+            <circle cx="88" cy="98" r="1.5" fill="#8b1a2e" opacity="0.5"/>
+            <circle cx="112" cy="98" r="1.5" fill="#8b1a2e" opacity="0.5"/>
+            <circle cx="82" cy="110" r="1.5" fill="#8b1a2e" opacity="0.4"/>
+            <circle cx="118" cy="110" r="1.5" fill="#8b1a2e" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">桜 — Sakura</div>
+          <div class="product-name">Kiraz Çiçeği Bardak</div>
+          <p class="product-desc">Sakura motifi ve kırmızı Japonca yazı. Beyaz seramik üzerine minimalist tasarım.</p>
+          <div class="product-price">₺350 <span>/ adet</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TİŞÖRTLER -->
+  <div id="panel-tisort" class="product-panel">
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <path d="M60 55 L40 80 L60 88 L60 155 L140 155 L140 88 L160 80 L140 55 L118 68 Q100 58 82 68 Z" fill="#f7f3ec" stroke="#b8860b" stroke-width="1"/>
+            <text x="100" y="120" text-anchor="middle" font-family="serif" font-size="30" fill="#b8860b">七夕</text>
+            <text x="100" y="100" text-anchor="middle" font-family="serif" font-size="7" fill="#8b1a2e" letter-spacing="3">TANABATA SENSEI</text>
+            <line x1="74" y1="104" x2="126" y2="104" stroke="#b8860b" stroke-width="0.5" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">七夕 — Tanabata</div>
+          <div class="product-name">Kaligrafi Tişört — Beyaz</div>
+          <p class="product-desc">Pamuklu kumaş, altın rengi Japonca baskı. Unisex kesim, S–XXL beden aralığı.</p>
+          <div class="product-price">₺480 <span>/ adet</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <path d="M60 55 L40 80 L60 88 L60 155 L140 155 L140 88 L160 80 L140 55 L118 68 Q100 58 82 68 Z" fill="#1a1410" stroke="#b8860b" stroke-width="1"/>
+            <circle cx="100" cy="115" r="24" fill="none" stroke="#d4a843" stroke-width="0.8"/>
+            <text x="100" y="121" text-anchor="middle" font-family="serif" font-size="22" fill="#d4a843">和</text>
+            <text x="100" y="98" text-anchor="middle" font-family="serif" font-size="7" fill="#d4a843" letter-spacing="2">HARMONY</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">和 — Wa</div>
+          <div class="product-name">Uyum Tişört — Siyah</div>
+          <p class="product-desc">Siyah pamuklu üzerine altın Japonca baskı. "Wa" — uyum, huzur anlamına gelir.</p>
+          <div class="product-price">₺480 <span>/ adet</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#e8e2d8"/>
+            <path d="M60 55 L40 80 L60 88 L60 155 L140 155 L140 88 L160 80 L140 55 L118 68 Q100 58 82 68 Z" fill="#8b1a2e" stroke="#1a1410" stroke-width="1"/>
+            <text x="100" y="130" text-anchor="middle" font-family="serif" font-size="32" fill="#f7f3ec">侍</text>
+            <text x="100" y="148" text-anchor="middle" font-family="serif" font-size="7" fill="rgba(247,243,236,0.5)" letter-spacing="3">SAMURAI</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-name-jp">侍 — Samurai</div>
+          <div class="product-name">Samurai Tişört — Kırmızı</div>
+          <p class="product-desc">Cesur kırmızı zemin üzerine beyaz kaligrafi. Güçlü bir Japon ifadesi.</p>
+          <div class="product-price">₺520 <span>/ adet</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="product-note">
+    <p>Tüm ürünler sipariş üzerine üretilmektedir. Özel tasarım, toplu sipariş ve kurumsal hediyeler için iletişime geçin.<br>
+    <span>Kargo: 3–7 iş günü · Minimum sipariş yok</span></p>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><span class="sep-kanji">精</span><div class="sep-line"></div></div>
+
+<!-- NEDEN BEN -->
+<section class="sec">
+  <span class="section-label">Neden Tanabata Sensei?</span>
+  <h2 class="section-title">Fark yaratan <em>özellikler</em></h2>
+  <div class="divider-thin"></div>
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="why-icon">精</span>
+      <div class="why-title">Hassasiyet</div>
+      <p class="why-desc">Her kelime özenle seçilir. Anlam, ton ve bağlam birlikte korunur.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">速</span>
+      <div class="why-title">Hız</div>
+      <p class="why-desc">Acil projeler için esnek teslimat seçenekleri. İş dünyasının temposuna uyum.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">信</span>
+      <div class="why-title">Güven</div>
+      <p class="why-desc">Gizlilik taahhüdü, şeffaf fiyatlandırma, tutarlı kalite.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">和</span>
+      <div class="why-title">Uyum</div>
+      <p class="why-desc">İki kültürü bilen biri olarak köprü değil, gerçek bağ kuruyorum.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><span class="sep-kanji">声</span><div class="sep-line"></div></div>
+
+<!-- REFERANSLAR -->
+<section class="sec" id="referanslar">
+  <span class="section-label">Referanslar · お客様の声</span>
+  <h2 class="section-title">Müşterilerimin <em>sesi</em></h2>
+  <div class="divider-thin"></div>
+  <div class="test-grid">
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Japonya'daki iş ortaklarımızla yürüttüğümüz müzakerelerde Tanabata Sensei'nin desteği paha biçilemezdi. Sadece dili değil, kültürü de çevirdi.</p>
+      <div class="test-author">
+        <div class="test-avatar">阿</div>
+        <div>
+          <div class="test-name">Ahmet Yılmaz</div>
+          <div class="test-role">Genel Müdür · İhracat Firması</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Web sitemizin Japonca yerelleştirmesini mükemmel yaptı. Japonya ofisimizden olumlu geri dönüşler aldık, ton ve dil hakikaten yerli gibi.</p>
+      <div class="test-author">
+        <div class="test-avatar">Z</div>
+        <div>
+          <div class="test-name">Zeynep Kara</div>
+          <div class="test-role">Pazarlama Direktörü · Teknoloji Şirketi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Japon iş kültürü eğitimi ekibimizin bakış açısını tamamen değiştirdi. İlk toplantıdan itibaren ilişkimiz çok daha verimli ilerledi.</p>
+      <div class="test-author">
+        <div class="test-avatar">M</div>
+        <div>
+          <div class="test-name">Mehmet Demir</div>
+          <div class="test-role">Proje Müdürü · Otomotiv Sektörü</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Özel tasarım bardaklarımız ofisimizde büyük ilgi gördü. Japonca detaylar hem estetik hem anlam taşıyor. Kurumsal hediye olarak ideal.</p>
+      <div class="test-author">
+        <div class="test-avatar">E</div>
+        <div>
+          <div class="test-name">Elif Şahin</div>
+          <div class="test-role">Kurucu · Butik Ajans</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Hukuki sözleşmemizin Japonca çevirisini zamanında ve hatasız teslim etti. Japonya'daki avukatımız kaliteden çok etkilendi.</p>
+      <div class="test-author">
+        <div class="test-avatar">S</div>
+        <div>
+          <div class="test-name">Selim Öztürk</div>
+          <div class="test-role">Hukuk Danışmanı · Uluslararası Hukuk Bürosu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      <p class="test-quote">Tişörtlerimizi çok sevdik! Tasarımlar sade ama derin anlam taşıyor. Japon estetik anlayışını kusursuz yansıtıyor.</p>
+      <div class="test-author">
+        <div class="test-avatar">N</div>
+        <div>
+          <div class="test-name">Nisan Yıldız</div>
+          <div class="test-role">Japon Kültürü Meraklısı</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"><div class="sep-line"></div><span class="sep-kanji">先生</span><div class="sep-line"></div></div>
+
+<!-- HAKKIMDA -->
+<section class="sec" id="hakkimda">
+  <span class="section-label">Hakkımda · 自己紹介</span>
+  <div class="about-inner">
+    <div class="about-sidebar">
+      <div class="avatar-frame">先</div>
+      <p class="about-name">Tanabata Sensei</p>
+      <p class="about-sub">JA ↔ TR · Çevirmen & Danışman</p>
+    </div>
+    <div>
+      <h2 class="section-title" style="font-size:28px">İki dünyanın <em>arasında</em></h2>
+      <div class="divider-thin"></div>
+      <div class="about-text">
+        <p>Japonya ile Türkiye arasındaki kültürel ve dilsel boşluğu kapatmak için buradayım. Yıllar içinde edindiğim derin Japonca bilgisi ve Japon iş kültürü tecrübesiyle, müşterilerimin yalnızca anlaşılmasını değil, gerçekten bağlanmasını sağlıyorum.</p>
+        <p>Tanabata, Japon kültüründe iki yıldızın yılda bir kez buluştuğu bir festival. Benim işim de tam olarak bu: Türkiye ile Japonya'yı o nadir ve değerli buluşma noktasında bir araya getirmek.</p>
+        <p>Çeviri ve danışmanlığın yanı sıra, Japon kaligrafi ve tasarım estetiğini gündelik ürünlere taşıyan özel baskı koleksiyonum da hizmetinizdedir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<div class="contact-wrap" id="iletisim">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-label">İletişim · お問い合わせ</span>
+      <h2 class="section-title">Projenizi <em>konuşalım</em></h2>
+      <div class="divider-thin"></div>
+      <p class="contact-desc">Bir çeviri ihtiyacınız mı var? Japon iş ortaklarınızla ilgili danışmanlık mı arıyorsunuz? Ya da özel bir ürün siparişi mi? Merak ettiğiniz her konuda buradayım.</p>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">✉</span>
+        <div class="contact-detail-text">
+          <strong>E-posta</strong>
+          info@tanabatasensei.com
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">☏</span>
+        <div class="contact-detail-text">
+          <strong>Telefon / WhatsApp</strong>
+          +90 5XX XXX XX XX
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">◷</span>
+        <div class="contact-detail-text">
+          <strong>Çalışma Saatleri</strong>
+          Pzt–Cum, 09:00–18:00 (TSİ)
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div id="form-fields">
+        <div class="form-group">
+          <label class="form-label">Adınız</label>
+          <input class="form-input" type="text" id="fname" placeholder="Adınız Soyadınız">
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-posta</label>
+          <input class="form-input" type="email" id="femail" placeholder="ornek@sirket.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hizmet Türü</label>
+          <select class="form-select" id="ftype">
+            <option value="">Seçiniz...</option>
+            <option>Belge Çevirisi</option>
+            <option>Tercümanlık</option>
+            <option>İş Kültürü Danışmanlığı</option>
+            <option>Yerelleştirme</option>
+            <option>Bardak Siparişi</option>
+            <option>Tişört Siparişi</option>
+            <option>Diğer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mesajınız</label>
+          <textarea class="form-textarea" id="fmsg" placeholder="Projenizi kısaca anlatın..."></textarea>
+        </div>
+        <button class="btn-send" onclick="submitForm()">Gönder — 送信</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <span class="jp">ありがとう</span>
+        <p>Mesajınız alındı.<br>En kısa sürede dönüş yapacağım.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-jp">七夕先生</p>
+  <nav class="footer-nav">
+    <a onclick="document.getElementById('hizmetler').scrollIntoView({behavior:'smooth'})">Hizmetler</a>
+    <a onclick="document.getElementById('urunler').scrollIntoView({behavior:'smooth'})">Ürünler</a>
+    <a onclick="document.getElementById('referanslar').scrollIntoView({behavior:'smooth'})">Referanslar</a>
+    <a onclick="document.getElementById('hakkimda').scrollIntoView({behavior:'smooth'})">Hakkımda</a>
+    <a onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">İletişim</a>
+  </nav>
+  <p class="footer-copy">© 2025 Tanabata Sensei · Japonca–Türkçe Çeviri, Danışmanlık & Özel Baskı Ürünler</p>
+</footer>
+
+</div><!-- /main-wrap -->
+
+<script>
+/* Yıldız animasyonu */
+(function(){
+  var el = document.getElementById('stars');
+  for(var i=0;i<40;i++){
+    var s=document.createElement('div');
+    s.className='star';
+    var w=1+Math.random()*3;
+    s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;'+
+      '--dur:'+(2+Math.random()*4)+'s;--delay:'+(Math.random()*5)+'s;'+
+      'width:'+w+'px;height:'+w+'px;';
+    el.appendChild(s);
+  }
+})();
+
+/* Ürün sekmeleri */
+function switchTab(name, btn){
+  document.querySelectorAll('.ptab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.product-panel').forEach(function(p){p.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+/* İletişim formu */
+function submitForm(){
+  var name  = document.getElementById('fname').value.trim();
+  var email = document.getElementById('femail').value.trim();
+  var msg   = document.getElementById('fmsg').value.trim();
+  if(!name||!email||!msg){
+    alert('Lütfen ad, e-posta ve mesaj alanlarını doldurun.');
+    return;
+  }
+  document.getElementById('form-fields').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+</script>
+</body>
+</html>
